@@ -1,0 +1,1376 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Giuseppe Gulotta — Portfolio [OFFLINE]</title>
+  <style>
+/* ═══════════════════════════════════════════
+   GIUSEPPE GULOTTA — PORTFOLIO · style.css
+   Dark Cyber Tech — Space Mono + Syne
+═══════════════════════════════════════════ */
+
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+
+:root{
+  --bg:#0f172a;--bg-alt:#0b1120;--bg-card:rgba(255,255,255,0.04);
+  --border:rgba(255,255,255,0.08);--blue:#38bdf8;--violet:#8b5cf6;
+  --green:#34d399;
+  --blue-dim:rgba(56,189,248,0.15);--violet-dim:rgba(139,92,246,0.15);
+  --text:#e2e8f0;--text-muted:#64748b;--white:#f8fafc;
+  --radius:14px;--radius-lg:22px;
+  --glow-blue:0 0 30px rgba(56,189,248,0.25);
+  --glow-violet:0 0 30px rgba(139,92,246,0.25);
+  --transition:0.35s cubic-bezier(0.4,0,0.2,1);
+}
+
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font-family: 'Futura', 'Century Gothic', 'Trebuchet MS', system-ui, sans-serif;font-size:16px;line-height:1.6;overflow-x:hidden;cursor:none}
+
+/* CURSOR */
+.cursor-dot,.cursor-ring{position:fixed;pointer-events:none;z-index:9999;border-radius:50%;transform:translate(-50%,-50%);transition:opacity .3s}
+.cursor-dot{width:6px;height:6px;background:var(--blue);box-shadow:0 0 12px var(--blue)}
+.cursor-ring{width:32px;height:32px;border:1.5px solid rgba(56,189,248,0.5);transition:transform .12s linear,opacity .3s,border-color .2s}
+@media(hover:none){.cursor-dot,.cursor-ring{display:none}body{cursor:auto}}
+
+::-webkit-scrollbar{width:4px}
+::-webkit-scrollbar-track{background:var(--bg)}
+::-webkit-scrollbar-thumb{background:var(--violet);border-radius:99px}
+
+/* NAVBAR */
+.navbar{position:fixed;top:0;left:0;right:0;z-index:100;display:flex;align-items:center;justify-content:space-between;padding:0 2rem;height:64px;background:rgba(15,23,42,0.65);backdrop-filter:blur(20px) saturate(180%);-webkit-backdrop-filter:blur(20px) saturate(180%);border-bottom:1px solid var(--border);transition:box-shadow var(--transition)}
+.navbar.scrolled{box-shadow:0 4px 40px rgba(0,0,0,0.4)}
+.nav-brand{font-family:'Courier New','Lucida Console',monospace;font-size:1.2rem;font-weight:700;color:var(--white);letter-spacing:.05em}
+.brand-bracket{color:var(--blue)}
+.nav-links{display:flex;gap:1.8rem;list-style:none}
+.nav-link{font-family:'Courier New','Lucida Console',monospace;font-size:.75rem;color:var(--text-muted);text-decoration:none;letter-spacing:.08em;text-transform:uppercase;position:relative;transition:color var(--transition);cursor:pointer;background:none;border:none;padding:4px 0}
+.nav-link::after{content:'';position:absolute;left:0;bottom:-4px;width:0;height:1px;background:var(--blue);transition:width var(--transition)}
+.nav-link:hover{color:var(--blue)}
+.nav-link:hover::after,.nav-link.active::after{width:100%}
+.nav-link.active{color:var(--blue)}
+.nav-toggle{display:none;flex-direction:column;gap:5px;background:none;border:none;cursor:pointer;padding:4px}
+.nav-toggle span{display:block;width:24px;height:2px;background:var(--text);transition:var(--transition)}
+@media(max-width:768px){
+  .nav-links{position:fixed;top:64px;left:0;right:0;flex-direction:column;align-items:center;gap:1.5rem;padding:2rem;background:rgba(11,17,32,.98);backdrop-filter:blur(20px);border-bottom:1px solid var(--border);transform:translateY(-110%);opacity:0;transition:var(--transition);pointer-events:none}
+  .nav-links.open{transform:translateY(0);opacity:1;pointer-events:all}
+  .nav-toggle{display:flex}
+}
+
+/* PAGES */
+.page{display:none;min-height:100vh}
+.page.active{display:block}
+
+/* PAGE HERO (for inner pages) */
+.page-hero{position:relative;padding:120px 2rem 4rem;overflow:hidden;border-bottom:1px solid var(--border);background:linear-gradient(180deg,rgba(56,189,248,.04) 0%,transparent 100%)}
+.page-hero-content{position:relative;z-index:1;max-width:700px;margin:0 auto;text-align:center}
+.page-hero-title{font-size:clamp(2.2rem,6vw,4rem);font-weight:800;color:var(--white);line-height:1.1;margin:.8rem 0 1rem}
+.page-hero p{color:var(--text-muted);font-size:1rem}
+
+/* HERO */
+.hero{position:relative;min-height:100vh;display:flex;align-items:center;justify-content:center;padding:100px 2rem 4rem;overflow:hidden}
+.hero-grid-overlay{position:absolute;inset:0;pointer-events:none;z-index:0;background-image:linear-gradient(rgba(56,189,248,.04) 1px,transparent 1px),linear-gradient(90deg,rgba(56,189,248,.04) 1px,transparent 1px);background-size:60px 60px;mask-image:radial-gradient(ellipse 80% 80% at 50% 50%,black 30%,transparent 100%)}
+.hero-orbs{position:absolute;inset:0;pointer-events:none;z-index:0}
+.orb{position:absolute;border-radius:50%;filter:blur(80px);opacity:.22;animation:orbFloat 8s ease-in-out infinite}
+.orb-1{width:500px;height:500px;background:var(--blue);top:-100px;right:-100px;animation-delay:0s}
+.orb-2{width:400px;height:400px;background:var(--violet);bottom:-80px;left:-80px;animation-delay:-3s}
+.orb-3{width:300px;height:300px;background:var(--blue);top:40%;left:30%;animation-delay:-6s;opacity:.1}
+@keyframes orbFloat{0%,100%{transform:translate(0,0) scale(1)}33%{transform:translate(20px,-30px) scale(1.05)}66%{transform:translate(-15px,20px) scale(.95)}}
+.hero-content{position:relative;z-index:1;max-width:820px;text-align:center}
+.hero-tag{display:inline-flex;align-items:center;gap:8px;font-family:'Courier New','Lucida Console',monospace;font-size:.72rem;letter-spacing:.15em;text-transform:uppercase;color:var(--blue);background:rgba(56,189,248,.08);border:1px solid rgba(56,189,248,.2);padding:6px 16px;border-radius:99px;margin-bottom:2rem}
+.tag-dot{width:6px;height:6px;border-radius:50%;background:var(--blue);animation:tagPulse 1.5s ease-in-out infinite}
+@keyframes tagPulse{0%,100%{opacity:1}50%{opacity:.3}}
+.hero-title{font-size:clamp(3rem,9vw,7rem);font-weight:800;line-height:1;letter-spacing:-.02em;color:var(--white);margin-bottom:1.2rem}
+.hero-name-accent{background:linear-gradient(135deg,var(--blue),var(--violet));-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.hero-subtitle{font-family:'Courier New','Lucida Console',monospace;font-size:clamp(1rem,2.5vw,1.3rem);color:var(--text-muted);margin-bottom:1.5rem;min-height:2em}
+.cursor-blink{animation:blink 1s step-end infinite;color:var(--blue)}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:0}}
+.hero-desc{font-size:1rem;color:var(--text-muted);max-width:560px;margin:0 auto 2.5rem;line-height:1.8}
+.hero-cta{display:flex;gap:1rem;justify-content:center;flex-wrap:wrap;margin-bottom:3rem}
+.btn-primary{display:inline-flex;align-items:center;padding:14px 32px;background:linear-gradient(135deg,var(--blue),var(--violet));color:var(--bg);font-weight:700;font-family:'Courier New','Lucida Console',monospace;font-size:.85rem;letter-spacing:.05em;text-transform:uppercase;text-decoration:none;border-radius:8px;border:none;cursor:pointer;transition:var(--transition);position:relative;overflow:hidden}
+.btn-primary:hover{box-shadow:var(--glow-blue),var(--glow-violet);transform:translateY(-2px)}
+.btn-ghost{display:inline-flex;align-items:center;padding:13px 32px;background:transparent;color:var(--blue);font-family:'Courier New','Lucida Console',monospace;font-size:.85rem;letter-spacing:.05em;text-transform:uppercase;text-decoration:none;border:1px solid rgba(56,189,248,.4);border-radius:8px;cursor:pointer;transition:var(--transition)}
+.btn-ghost:hover{background:rgba(56,189,248,.08);border-color:var(--blue);transform:translateY(-2px)}
+.hero-stats{display:flex;align-items:center;justify-content:center;gap:2rem;flex-wrap:wrap}
+.stat{text-align:center}
+.stat-num{display:block;font-family:'Courier New','Lucida Console',monospace;font-size:2rem;font-weight:700;color:var(--blue);line-height:1}
+.stat-label{font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;color:var(--text-muted)}
+.stat-divider{width:1px;height:40px;background:var(--border)}
+.hero-scroll-indicator{position:absolute;bottom:2rem;left:50%;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:8px;font-family:'Courier New','Lucida Console',monospace;font-size:.65rem;letter-spacing:.2em;text-transform:uppercase;color:var(--text-muted);animation:scrollBounce 2s ease-in-out infinite;transition:opacity .4s}
+.scroll-line{width:1px;height:40px;background:linear-gradient(to bottom,var(--blue),transparent)}
+@keyframes scrollBounce{0%,100%{transform:translateX(-50%) translateY(0)}50%{transform:translateX(-50%) translateY(6px)}}
+
+/* SECTIONS */
+.section{padding:5rem 1.5rem}
+.section-alt{background:var(--bg-alt)}
+.container{max-width:1100px;margin:0 auto}
+.section-header{text-align:center;margin-bottom:3rem}
+.section-tag{font-family:'Courier New','Lucida Console',monospace;font-size:.75rem;letter-spacing:.15em;color:var(--blue);display:block;margin-bottom:1rem}
+.section-title{font-size:clamp(2rem,5vw,3rem);font-weight:800;color:var(--white);line-height:1.1;margin-bottom:1rem}
+.accent{color:var(--blue)}
+.section-desc{color:var(--text-muted);max-width:500px;margin:0 auto}
+.section-cta{display:flex;gap:1rem;justify-content:center;flex-wrap:wrap;margin-top:2.5rem}
+
+/* PREVIEW CARDS (home) */
+.preview-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:1.5rem}
+.preview-card{background:var(--bg-card);border:1px solid var(--border);border-radius:var(--radius-lg);padding:2rem 1.5rem;cursor:pointer;transition:transform var(--transition),border-color var(--transition),box-shadow var(--transition);text-align:center}
+.preview-card:hover{transform:translateY(-8px);border-color:rgba(56,189,248,.25);box-shadow:var(--glow-blue)}
+.preview-icon{font-size:2.5rem;margin-bottom:1rem}
+.preview-card h3{font-size:1.1rem;font-weight:700;color:var(--white);margin-bottom:.5rem}
+.preview-card p{font-size:.85rem;color:var(--text-muted);line-height:1.6;margin-bottom:1.2rem}
+.preview-cta{font-family:'Courier New','Lucida Console',monospace;font-size:.78rem;color:var(--blue);letter-spacing:.05em}
+
+/* PCTO */
+.pcto-total-hero{display:flex;align-items:center;justify-content:center;gap:1.5rem;flex-wrap:wrap;background:var(--bg-card);border:1px solid var(--border);border-radius:var(--radius-lg);padding:2rem;margin-bottom:2.5rem;text-align:center}
+.pth-item{text-align:center}
+.pth-num{display:block;font-family:'Courier New','Lucida Console',monospace;font-size:2.5rem;font-weight:700;background:linear-gradient(135deg,var(--blue),var(--violet));-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;line-height:1}
+.pth-label{font-size:.7rem;letter-spacing:.12em;text-transform:uppercase;color:var(--text-muted);font-family:'Courier New','Lucida Console',monospace}
+.pth-total .pth-num{font-size:3rem}
+.pth-divider{font-family:'Courier New','Lucida Console',monospace;font-size:1.5rem;color:var(--text-muted);font-weight:700}
+
+.pcto-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:1.5rem;margin-bottom:2rem}
+.pcto-card{background:var(--bg-card);border:1px solid var(--border);border-radius:var(--radius-lg);padding:1.8rem;position:relative;overflow:hidden;transition:transform var(--transition),box-shadow var(--transition),border-color var(--transition)}
+.pcto-card::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--blue),var(--violet))}
+.pcto-card:hover{transform:translateY(-6px);border-color:rgba(56,189,248,.25);box-shadow:var(--glow-blue)}
+.pcto-card-header{display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:1.5rem}
+.pcto-year-badge{font-family:'Courier New','Lucida Console',monospace;font-size:1.1rem;font-weight:700;color:var(--white)}
+.pcto-year-badge span{color:var(--blue)}
+.pcto-hours{text-align:right}
+.hours-num{display:block;font-family:'Courier New','Lucida Console',monospace;font-size:2.2rem;font-weight:700;line-height:1;background:linear-gradient(135deg,var(--blue),var(--violet));-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.hours-label{font-size:.7rem;color:var(--text-muted);letter-spacing:.1em}
+.pcto-badge-new{position:absolute;top:1.4rem;right:1.4rem;font-family:'Courier New','Lucida Console',monospace;font-size:.62rem;letter-spacing:.12em;text-transform:uppercase;color:var(--violet);background:rgba(139,92,246,.15);border:1px solid rgba(139,92,246,.3);padding:3px 10px;border-radius:99px}
+.pcto-items{display:flex;flex-direction:column;gap:.8rem;margin-bottom:1rem}
+.pcto-item{display:grid;grid-template-columns:28px 1fr;gap:.5rem .8rem;align-items:center}
+.pcto-item-icon{font-size:1rem;justify-self:center}
+.pcto-item-info{display:flex;justify-content:space-between;align-items:baseline;grid-column:2}
+.pcto-item-name{font-size:.82rem;color:var(--text)}
+.pcto-item-hours{font-family:'Courier New','Lucida Console',monospace;font-size:.75rem;color:var(--blue);white-space:nowrap;margin-left:.5rem}
+.pcto-item-bar{grid-column:2;height:3px;background:rgba(255,255,255,.06);border-radius:99px;overflow:hidden}
+.pcto-item-fill{height:100%;width:0;background:linear-gradient(90deg,var(--blue),var(--violet));border-radius:99px;transition:width 1s cubic-bezier(0.4,0,0.2,1) .3s}
+.pcto-card.animated .pcto-item-fill{width:var(--w)}
+.pcto-split-info{display:flex;gap:1rem;flex-wrap:wrap;padding-top:.8rem;border-top:1px solid var(--border);font-family:'Courier New','Lucida Console',monospace;font-size:.68rem;color:var(--text-muted);letter-spacing:.05em}
+.pcto-total{background:var(--bg-card);border:1px solid var(--border);border-radius:var(--radius);padding:1.5rem 2rem}
+.pcto-total-inner{display:flex;align-items:center;gap:1.5rem;flex-wrap:wrap}
+.pcto-total-label{font-family:'Courier New','Lucida Console',monospace;font-size:.78rem;color:var(--text-muted);letter-spacing:.08em;white-space:nowrap}
+.pcto-total-bar-wrap{display:flex;align-items:center;gap:1rem;flex:1;min-width:200px}
+.pcto-total-bar{flex:1;height:6px;background:rgba(255,255,255,.06);border-radius:99px;overflow:hidden}
+.pcto-total-fill{height:100%;width:0;background:linear-gradient(90deg,var(--blue),var(--violet));border-radius:99px;transition:width 1.4s cubic-bezier(0.4,0,0.2,1) .2s}
+.pcto-total.animated .pcto-total-fill{width:97%}
+.pcto-total-num{font-family:'Courier New','Lucida Console',monospace;font-size:.85rem;color:var(--blue);white-space:nowrap}
+
+/* SKILLS */
+.skills-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:1rem;margin-bottom:1.5rem}
+.skill-card{display:flex;align-items:center;gap:1rem;background:var(--bg-card);border:1px solid var(--border);border-radius:var(--radius);padding:1.2rem 1.4rem;transition:transform var(--transition),border-color var(--transition),box-shadow var(--transition)}
+.skill-card:hover{transform:translateY(-4px);border-color:rgba(56,189,248,.2);box-shadow:var(--glow-blue)}
+.skill-icon{font-size:1.5rem;min-width:36px;text-align:center}
+.skill-info{flex:1}
+.skill-top{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:8px}
+.skill-name{font-weight:600;font-size:.9rem}
+.skill-pct{font-family:'Courier New','Lucida Console',monospace;font-size:.75rem;color:var(--blue)}
+.skill-bar{height:4px;background:rgba(255,255,255,.06);border-radius:99px;overflow:hidden}
+.skill-fill{height:100%;width:0;background:linear-gradient(90deg,var(--blue),var(--violet));border-radius:99px;transition:width 1.2s cubic-bezier(0.4,0,0.2,1) .2s}
+
+/* TAGS */
+.tags-section{display:flex;flex-wrap:wrap;gap:.6rem;justify-content:center;padding-top:1.5rem}
+.tag{font-family:'Courier New','Lucida Console',monospace;font-size:.72rem;letter-spacing:.06em;color:var(--blue);background:var(--blue-dim);border:1px solid rgba(56,189,248,.2);padding:5px 14px;border-radius:99px;transition:var(--transition);cursor:default}
+.tag:hover{background:rgba(56,189,248,.25);transform:translateY(-2px)}
+.tag-violet{color:var(--violet);background:var(--violet-dim);border-color:rgba(139,92,246,.2)}
+.tag-violet:hover{background:rgba(139,92,246,.25)}
+
+/* TIMELINE CARDS */
+.timeline-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:1.5rem;margin-bottom:2rem}
+.timeline-card{background:var(--bg-card);border:1px solid var(--border);border-radius:var(--radius-lg);padding:2rem 1.6rem;position:relative;overflow:hidden;transition:transform var(--transition),border-color var(--transition),box-shadow var(--transition)}
+.timeline-card:hover{transform:translateY(-6px);box-shadow:var(--glow-blue)}
+.timeline-card[data-area="reti"]:hover,.timeline-card[data-area="db"]:hover{box-shadow:var(--glow-violet);border-color:rgba(139,92,246,.25)}
+.timeline-card-num{position:absolute;top:1.2rem;right:1.4rem;font-family:'Courier New','Lucida Console',monospace;font-size:.65rem;color:var(--text-muted);letter-spacing:.1em}
+.timeline-icon{font-size:2rem;margin-bottom:1rem;display:block}
+.timeline-card-title{font-size:1.05rem;font-weight:700;color:var(--white);margin-bottom:1rem}
+.timeline-list{list-style:none;display:flex;flex-direction:column;gap:.55rem;margin-bottom:1.2rem}
+.timeline-list li{display:flex;align-items:flex-start;gap:.6rem;font-size:.82rem;color:var(--text-muted);line-height:1.4}
+.list-dot{width:5px;height:5px;border-radius:50%;background:var(--blue);min-width:5px;margin-top:6px}
+.timeline-card[data-area="reti"] .list-dot,.timeline-card[data-area="db"] .list-dot{background:var(--violet)}
+.timeline-quiz-btn{font-family:'Courier New','Lucida Console',monospace;font-size:.72rem;color:var(--blue);background:rgba(56,189,248,.1);border:1px solid rgba(56,189,248,.25);padding:6px 16px;border-radius:99px;cursor:pointer;transition:var(--transition);letter-spacing:.06em}
+.timeline-quiz-btn:hover{background:rgba(56,189,248,.2);transform:translateY(-1px)}
+
+/* ── QUIZ ── */
+.quiz-cats{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:1rem;margin-bottom:2.5rem}
+.quiz-cat-card{background:var(--bg-card);border:1px solid var(--border);border-radius:var(--radius-lg);padding:1.5rem;text-align:center;cursor:pointer;transition:transform var(--transition),border-color var(--transition),box-shadow var(--transition)}
+.quiz-cat-card:hover{transform:translateY(-6px);border-color:rgba(56,189,248,.3);box-shadow:var(--glow-blue)}
+.qcc-icon{font-size:2rem;margin-bottom:.8rem}
+.quiz-cat-card h3{font-size:.95rem;font-weight:700;color:var(--white);margin-bottom:.4rem}
+.quiz-cat-card p{font-size:.78rem;color:var(--text-muted);line-height:1.5;margin-bottom:.8rem}
+.qcc-count{font-family:'Courier New','Lucida Console',monospace;font-size:.68rem;color:var(--blue);background:var(--blue-dim);border:1px solid rgba(56,189,248,.2);padding:3px 10px;border-radius:99px}
+
+.quiz-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:1rem}
+.quiz-meta{display:flex;align-items:center;gap:1rem}
+.quiz-badge{font-family:'Courier New','Lucida Console',monospace;font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;color:var(--blue);background:var(--blue-dim);border:1px solid rgba(56,189,248,.2);padding:4px 12px;border-radius:99px}
+#quiz-progress{font-family:'Courier New','Lucida Console',monospace;font-size:.8rem;color:var(--text-muted)}
+.quiz-score-display{font-family:'Courier New','Lucida Console',monospace;font-size:1rem;color:var(--blue);font-weight:700}
+.quiz-progress-bar{height:4px;background:rgba(255,255,255,.06);border-radius:99px;overflow:hidden;margin-bottom:2rem}
+.quiz-prog-fill{height:100%;background:linear-gradient(90deg,var(--blue),var(--violet));border-radius:99px;transition:width .5s ease}
+.quiz-card{background:var(--bg-card);border:1px solid var(--border);border-radius:var(--radius-lg);padding:2.5rem;max-width:700px;margin:0 auto}
+.quiz-q-num{font-family:'Courier New','Lucida Console',monospace;font-size:.7rem;color:var(--text-muted);letter-spacing:.15em;margin-bottom:1rem}
+.quiz-question{font-size:1.2rem;font-weight:700;color:var(--white);margin-bottom:2rem;line-height:1.5}
+.quiz-answers{display:flex;flex-direction:column;gap:.8rem}
+.quiz-ans-btn{background:rgba(255,255,255,.04);border:1px solid var(--border);border-radius:10px;padding:1rem 1.2rem;text-align:left;color:var(--text);font-family: 'Futura', 'Century Gothic', 'Trebuchet MS', system-ui, sans-serif;font-size:.92rem;cursor:pointer;transition:var(--transition);position:relative;overflow:hidden}
+.quiz-ans-btn:hover:not(:disabled){background:rgba(56,189,248,.06);border-color:rgba(56,189,248,.3);transform:translateX(4px)}
+.quiz-ans-btn.correct{background:rgba(52,211,153,.12);border-color:#34d399;color:#34d399}
+.quiz-ans-btn.wrong{background:rgba(239,68,68,.1);border-color:#ef4444;color:#ef4444}
+.quiz-ans-btn:disabled{cursor:default;pointer-events:none}
+.quiz-feedback{margin-top:1.2rem;padding:.8rem 1.2rem;border-radius:8px;font-size:.88rem;display:none}
+.quiz-feedback.show{display:block}
+.quiz-feedback.correct-fb{background:rgba(52,211,153,.1);border:1px solid rgba(52,211,153,.3);color:#34d399}
+.quiz-feedback.wrong-fb{background:rgba(239,68,68,.1);border:1px solid rgba(239,68,68,.3);color:#ef4444}
+
+/* Results */
+.results-card{background:var(--bg-card);border:1px solid var(--border);border-radius:var(--radius-lg);padding:3rem;max-width:600px;margin:0 auto;text-align:center}
+.results-emoji{font-size:4rem;margin-bottom:1rem}
+.results-card h2{font-size:1.8rem;font-weight:800;color:var(--white);margin-bottom:1rem}
+.results-score{font-family:'Courier New','Lucida Console',monospace;font-size:3.5rem;font-weight:700;background:linear-gradient(135deg,var(--blue),var(--violet));-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;margin-bottom:1rem}
+.results-card p{color:var(--text-muted);margin-bottom:1.5rem}
+.results-breakdown{display:flex;flex-wrap:wrap;gap:.5rem;justify-content:center;margin-top:1rem}
+.rb-item{font-family:'Courier New','Lucida Console',monospace;font-size:.72rem;padding:4px 12px;border-radius:99px;background:var(--bg-card);border:1px solid var(--border)}
+.rb-correct{border-color:rgba(52,211,153,.3);color:#34d399}
+.rb-wrong{border-color:rgba(239,68,68,.3);color:#ef4444}
+
+/* Scoreboard */
+.scoreboard{background:var(--bg-card);border:1px solid var(--border);border-radius:var(--radius);padding:1.5rem;margin-top:2rem}
+.scoreboard h3{font-size:1rem;font-weight:700;color:var(--white);margin-bottom:1rem}
+.score-entry{display:flex;justify-content:space-between;align-items:center;padding:.5rem 0;border-bottom:1px solid var(--border);font-size:.82rem}
+.score-entry:last-child{border-bottom:none}
+.score-cat{color:var(--text-muted);font-family:'Courier New','Lucida Console',monospace;font-size:.72rem}
+.score-val{font-family:'Courier New','Lucida Console',monospace;color:var(--blue);font-weight:700}
+
+/* ── CHARTS ── */
+.charts-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:1.5rem}
+.chart-card{background:var(--bg-card);border:1px solid var(--border);border-radius:var(--radius-lg);padding:2rem;transition:transform var(--transition),border-color var(--transition),box-shadow var(--transition)}
+.chart-card:hover{transform:translateY(-4px);border-color:rgba(56,189,248,.2);box-shadow:var(--glow-blue)}
+.chart-title{font-size:1rem;font-weight:700;color:var(--white);margin-bottom:1.5rem;font-family:'Courier New','Lucida Console',monospace;font-size:.85rem;letter-spacing:.05em}
+.donut-wrap{display:flex;justify-content:center;margin-bottom:1.2rem}
+.donut-svg{width:180px;height:180px}
+.donut-legend{display:flex;flex-direction:column;gap:.5rem}
+.dl-item{display:flex;align-items:center;gap:.6rem;font-size:.8rem;color:var(--text-muted)}
+.dl-dot{width:10px;height:10px;border-radius:50%;flex-shrink:0}
+/* Bar chart */
+.bar-chart{display:flex;flex-direction:column;gap:.8rem}
+.bc-row{display:grid;grid-template-columns:130px 1fr 36px;gap:.8rem;align-items:center}
+.bc-label{font-size:.75rem;color:var(--text-muted);font-family:'Courier New','Lucida Console',monospace;text-align:right;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.bc-bar-wrap{height:12px;background:rgba(255,255,255,.05);border-radius:99px;overflow:hidden}
+.bc-bar{height:100%;border-radius:99px;background:linear-gradient(90deg,var(--blue),var(--violet));width:0;transition:width 1.2s cubic-bezier(0.4,0,0.2,1)}
+.bc-val{font-family:'Courier New','Lucida Console',monospace;font-size:.7rem;color:var(--blue)}
+/* Radar */
+.radar-wrap{display:flex;justify-content:center}
+.radar-svg{width:100%;max-width:300px}
+.radar-shape{animation:radarPulse 3s ease-in-out infinite}
+@keyframes radarPulse{0%,100%{opacity:1}50%{opacity:.7}}
+/* Line chart */
+.line-chart-wrap{overflow:visible}
+.line-svg{width:100%}
+.line-draw{stroke-dasharray:1000;stroke-dashoffset:1000;animation:lineDraw 2s ease forwards .5s}
+@keyframes lineDraw{to{stroke-dashoffset:0}}
+
+/* FOOTER */
+.footer{position:relative;overflow:hidden;padding:5rem 1.5rem 2rem;border-top:1px solid var(--border);background:var(--bg-alt)}
+.footer-orb{position:absolute;width:600px;height:600px;border-radius:50%;background:radial-gradient(circle,rgba(139,92,246,.08),transparent 70%);top:-200px;left:50%;transform:translateX(-50%);pointer-events:none}
+.footer-content{display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:2.5rem;margin-bottom:3rem}
+.footer-brand{font-family:'Courier New','Lucida Console',monospace;font-size:1.4rem;font-weight:700;color:var(--white)}
+.footer-brand p{font-size:.8rem;color:var(--text-muted);margin-top:.4rem;font-family: 'Futura', 'Century Gothic', 'Trebuchet MS', system-ui, sans-serif}
+.footer-links h4{font-family:'Courier New','Lucida Console',monospace;font-size:.72rem;letter-spacing:.15em;text-transform:uppercase;color:var(--text-muted);margin-bottom:1rem}
+.social-links{display:flex;gap:.8rem;flex-wrap:wrap}
+.social-btn{display:inline-flex;align-items:center;gap:8px;padding:9px 18px;background:var(--bg-card);border:1px solid var(--border);color:var(--text);text-decoration:none;font-family:'Courier New','Lucida Console',monospace;font-size:.78rem;border-radius:8px;transition:var(--transition)}
+.social-btn:hover{color:var(--blue);border-color:rgba(56,189,248,.3);background:rgba(56,189,248,.06);transform:translateY(-2px)}
+.footer-bottom{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:.5rem;padding-top:1.5rem;border-top:1px solid var(--border);font-family:'Courier New','Lucida Console',monospace;font-size:.7rem;color:var(--text-muted)}
+.footer-tag{color:var(--violet)}
+
+/* REVEAL ANIMATIONS */
+.reveal{opacity:0;transform:translateY(30px);transition:opacity .7s cubic-bezier(0.4,0,0.2,1),transform .7s cubic-bezier(0.4,0,0.2,1)}
+.reveal.visible{opacity:1;transform:none}
+.reveal-delay-1{transition-delay:.12s}.reveal-delay-2{transition-delay:.24s}
+.reveal-delay-3{transition-delay:.36s}.reveal-delay-4{transition-delay:.48s}
+.reveal-delay-5{transition-delay:.6s}
+
+@media(max-width:600px){
+  .hero-cta,.section-cta{flex-direction:column;align-items:center}
+  .hero-stats{gap:1rem}
+  .pcto-total-inner{flex-direction:column;align-items:flex-start}
+  .footer-content{flex-direction:column}
+  .footer-bottom{flex-direction:column;text-align:center}
+  .pth-total .pth-num{font-size:2rem}
+  .bc-row{grid-template-columns:90px 1fr 30px}
+  .bc-label{font-size:.65rem}
+}
+
+</style>
+  <!-- Font locali: nessuna connessione necessaria -->
+</head>
+<body>
+
+  <div class="cursor-dot" id="cursorDot"></div>
+  <div class="cursor-ring" id="cursorRing"></div>
+
+  <div style="position:fixed;bottom:1rem;right:1rem;z-index:9998;font-family:'Courier New',monospace;font-size:.65rem;letter-spacing:.1em;text-transform:uppercase;color:#34d399;background:rgba(52,211,153,.1);border:1px solid rgba(52,211,153,.3);padding:5px 12px;border-radius:99px;pointer-events:none">● OFFLINE READY</div>
+  <!-- PAGE ROUTER WRAPPER -->
+  <div id="app">
+
+    <!-- ═══ NAVBAR ═══ -->
+    <nav class="navbar" id="navbar">
+      <div class="nav-brand" onclick="navigateTo('home')" style="cursor:pointer">
+        <span class="brand-bracket">[</span>GG<span class="brand-bracket">]</span>
+      </div>
+      <ul class="nav-links" id="navLinks">
+        <li><a class="nav-link" onclick="navigateTo('home')">Home</a></li>
+        <li><a class="nav-link" onclick="navigateTo('pcto')">PCTO</a></li>
+        <li><a class="nav-link" onclick="navigateTo('skills')">Competenze</a></li>
+        <li><a class="nav-link" onclick="navigateTo('quiz')">🎮 Quiz</a></li>
+        <li><a class="nav-link" onclick="navigateTo('charts')">📊 Grafici</a></li>
+      </ul>
+      <button class="nav-toggle" id="navToggle" aria-label="Menu">
+        <span></span><span></span><span></span>
+      </button>
+    </nav>
+
+    <!-- ═══════════════ PAGE: HOME ═══════════════ -->
+    <div id="page-home" class="page active">
+
+      <section class="hero" id="hero">
+        <div class="hero-grid-overlay"></div>
+        <div class="hero-orbs">
+          <div class="orb orb-1"></div>
+          <div class="orb orb-2"></div>
+          <div class="orb orb-3"></div>
+        </div>
+        <div class="hero-content">
+          <div class="hero-tag reveal"><span class="tag-dot"></span>STUDENTE ITIS · 5A SIA · PORTFOLIO 2025</div>
+          <h1 class="hero-title reveal reveal-delay-1">Giuseppe<br/><span class="hero-name-accent">Gulotta</span></h1>
+          <div class="hero-subtitle reveal reveal-delay-2">
+            <span class="typewriter" id="typewriter"></span><span class="cursor-blink">_</span>
+          </div>
+          <p class="hero-desc reveal reveal-delay-3">
+            Appassionato di tecnologia, sistemi e sviluppo web.<br/>
+            206 ore totali di formazione PCTO su tre anni scolastici.
+          </p>
+          <div class="hero-cta reveal reveal-delay-4">
+            <button class="btn-primary" onclick="navigateTo('pcto')">Esplora il Portfolio</button>
+            <button class="btn-ghost" onclick="navigateTo('quiz')">🎮 Gioca & Impara</button>
+          </div>
+          <div class="hero-stats reveal reveal-delay-5">
+            <div class="stat"><span class="stat-num" data-target="206">0</span><span class="stat-label">Ore PCTO</span></div>
+            <div class="stat-divider"></div>
+            <div class="stat"><span class="stat-num" data-target="4">0</span><span class="stat-label">Aree Competenza</span></div>
+            <div class="stat-divider"></div>
+            <div class="stat"><span class="stat-num" data-target="3">0</span><span class="stat-label">Anni Formazione</span></div>
+            <div class="stat-divider"></div>
+            <div class="stat"><span class="stat-num" data-target="5">0</span><span class="stat-label">Pagine Portfolio</span></div>
+          </div>
+        </div>
+        <div class="hero-scroll-indicator" id="scrollIndicator">
+          <span>scroll</span><div class="scroll-line"></div>
+        </div>
+      </section>
+
+      <!-- Mini preview cards on home -->
+      <section class="section" id="home-preview">
+        <div class="container">
+          <div class="section-header">
+            <span class="section-tag reveal">// NAVIGA IL PORTFOLIO</span>
+            <h2 class="section-title reveal">Esplora le <span class="accent">Sezioni</span></h2>
+          </div>
+          <div class="preview-grid">
+            <div class="preview-card reveal" onclick="navigateTo('pcto')">
+              <div class="preview-icon">📋</div>
+              <h3>PCTO</h3>
+              <p>206 ore di esperienza tra Blue Sea Land, corsi IA, orientamento e molto altro</p>
+              <span class="preview-cta">Scopri →</span>
+            </div>
+            <div class="preview-card reveal reveal-delay-1" onclick="navigateTo('skills')">
+              <div class="preview-icon">💻</div>
+              <h3>Competenze</h3>
+              <p>Sistemi OS, Reti TCP/IP, HTML/CSS/PHP, SQL e Database relazionali</p>
+              <span class="preview-cta">Scopri →</span>
+            </div>
+            <div class="preview-card reveal reveal-delay-2" onclick="navigateTo('quiz')">
+              <div class="preview-icon">🎮</div>
+              <h3>Quiz Interattivo</h3>
+              <p>Metti alla prova le tue conoscenze su Sistemi, Reti, Web e Database</p>
+              <span class="preview-cta">Gioca →</span>
+            </div>
+            <div class="preview-card reveal reveal-delay-3" onclick="navigateTo('charts')">
+              <div class="preview-icon">📊</div>
+              <h3>Grafici PCTO</h3>
+              <p>Visualizzazioni interattive delle ore PCTO e distribuzione delle competenze</p>
+              <span class="preview-cta">Guarda →</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <footer class="footer" id="contact">
+        <div class="footer-orb"></div>
+        <div class="container">
+          <div class="footer-content">
+            <div class="footer-brand reveal">
+              <span class="brand-bracket">[</span>GG<span class="brand-bracket">]</span>
+              <p>Giuseppe Gulotta — Studente ITIS 5A SIA</p>
+            </div>
+            <div class="footer-links reveal reveal-delay-1">
+              <h4>Contatti</h4>
+              <div class="social-links">
+                <a href="#" onclick="return false;" title="Disponibile online" class="social-btn" style="opacity:.45;cursor:not-allowed">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/></svg>
+                  GitHub
+                </a>
+                <a href="#" onclick="return false;" title="Disponibile online" class="social-btn" style="opacity:.45;cursor:not-allowed">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+                  LinkedIn
+                </a>
+                <a href="mailto:giuseppe.gulotta@email.com" class="social-btn">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+                  Email
+                </a>
+              </div>
+            </div>
+          </div>
+          <div class="footer-bottom reveal">
+            <span>© 2025 Giuseppe Gulotta — Portfolio PCTO</span>
+            <span class="footer-tag">HTML5 · CSS3 · Vanilla JS</span>
+          </div>
+        </div>
+      </footer>
+    </div>
+
+    <!-- ═══════════════ PAGE: PCTO ═══════════════ -->
+    <div id="page-pcto" class="page">
+      <div class="page-hero">
+        <div class="hero-orbs"><div class="orb orb-1"></div><div class="orb orb-2"></div></div>
+        <div class="page-hero-content">
+          <span class="section-tag">// PERCORSO PCTO</span>
+          <h1 class="page-hero-title">Esperienze <span class="accent">Formative</span></h1>
+          <p>206 ore totali distribuite su tre anni scolastici — dati dal registro ufficiale</p>
+        </div>
+      </div>
+
+      <section class="section">
+        <div class="container">
+
+          <!-- TOTALE TOP -->
+          <div class="pcto-total-hero reveal">
+            <div class="pth-item"><span class="pth-num">94</span><span class="pth-label">2023/24</span></div>
+            <div class="pth-divider">+</div>
+            <div class="pth-item"><span class="pth-num">82</span><span class="pth-label">2024/25</span></div>
+            <div class="pth-divider">+</div>
+            <div class="pth-item"><span class="pth-num">30</span><span class="pth-label">2025/26</span></div>
+            <div class="pth-divider">=</div>
+            <div class="pth-item pth-total"><span class="pth-num">206</span><span class="pth-label">TOTALE</span></div>
+          </div>
+
+          <div class="pcto-grid">
+
+            <!-- 2023/24 — 94 ore -->
+            <div class="pcto-card reveal">
+              <div class="pcto-card-header">
+                <div class="pcto-year-badge">2023<span>/</span>24</div>
+                <div class="pcto-hours"><span class="hours-num">94</span><span class="hours-label">ore</span></div>
+              </div>
+              <div class="pcto-items">
+                <div class="pcto-item">
+                  <div class="pcto-item-icon">🌊</div>
+                  <div class="pcto-item-info"><span class="pcto-item-name">Blue Sea Land</span><span class="pcto-item-hours">40h</span></div>
+                  <div class="pcto-item-bar"><div class="pcto-item-fill" style="--w:42%"></div></div>
+                </div>
+                <div class="pcto-item">
+                  <div class="pcto-item-icon">📚</div>
+                  <div class="pcto-item-info"><span class="pcto-item-name">UDA</span><span class="pcto-item-hours">20h</span></div>
+                  <div class="pcto-item-bar"><div class="pcto-item-fill" style="--w:21%"></div></div>
+                </div>
+                <div class="pcto-item">
+                  <div class="pcto-item-icon">🏢</div>
+                  <div class="pcto-item-info"><span class="pcto-item-name">IFS — Impresa Form. Simulata</span><span class="pcto-item-hours">12h</span></div>
+                  <div class="pcto-item-bar"><div class="pcto-item-fill" style="--w:13%"></div></div>
+                </div>
+                <div class="pcto-item">
+                  <div class="pcto-item-icon">🛡️</div>
+                  <div class="pcto-item-info"><span class="pcto-item-name">Corso Sicurezza</span><span class="pcto-item-hours">8h</span></div>
+                  <div class="pcto-item-bar"><div class="pcto-item-fill" style="--w:8%"></div></div>
+                </div>
+                <div class="pcto-item">
+                  <div class="pcto-item-icon">🍷</div>
+                  <div class="pcto-item-info"><span class="pcto-item-name">Cantine Pellegrino + Saline Genna</span><span class="pcto-item-hours">8h</span></div>
+                  <div class="pcto-item-bar"><div class="pcto-item-fill" style="--w:8%"></div></div>
+                </div>
+                <div class="pcto-item">
+                  <div class="pcto-item-icon">🎯</div>
+                  <div class="pcto-item-info"><span class="pcto-item-name">Orientamento al lavoro</span><span class="pcto-item-hours">3h</span></div>
+                  <div class="pcto-item-bar"><div class="pcto-item-fill" style="--w:3%"></div></div>
+                </div>
+                <div class="pcto-item">
+                  <div class="pcto-item-icon">🌍</div>
+                  <div class="pcto-item-info"><span class="pcto-item-name">ERASMUS</span><span class="pcto-item-hours">3h</span></div>
+                  <div class="pcto-item-bar"><div class="pcto-item-fill" style="--w:3%"></div></div>
+                </div>
+              </div>
+              <div class="pcto-split-info">
+                <span>🏫 Scuola: 46h</span><span>🏭 Strutture: 48h</span>
+              </div>
+            </div>
+
+            <!-- 2024/25 — 82 ore -->
+            <div class="pcto-card reveal reveal-delay-1">
+              <div class="pcto-card-header">
+                <div class="pcto-year-badge">2024<span>/</span>25</div>
+                <div class="pcto-hours"><span class="hours-num">82</span><span class="hours-label">ore</span></div>
+              </div>
+              <div class="pcto-items">
+                <div class="pcto-item">
+                  <div class="pcto-item-icon">📖</div>
+                  <div class="pcto-item-info"><span class="pcto-item-name">UDA</span><span class="pcto-item-hours">32h</span></div>
+                  <div class="pcto-item-bar"><div class="pcto-item-fill" style="--w:39%"></div></div>
+                </div>
+                <div class="pcto-item">
+                  <div class="pcto-item-icon">🤖</div>
+                  <div class="pcto-item-info"><span class="pcto-item-name">Corso Informatica e IA</span><span class="pcto-item-hours">21h</span></div>
+                  <div class="pcto-item-bar"><div class="pcto-item-fill" style="--w:26%"></div></div>
+                </div>
+                <div class="pcto-item">
+                  <div class="pcto-item-icon">🎓</div>
+                  <div class="pcto-item-info"><span class="pcto-item-name">Orientamento UniPa e TP</span><span class="pcto-item-hours">15h</span></div>
+                  <div class="pcto-item-bar"><div class="pcto-item-fill" style="--w:18%"></div></div>
+                </div>
+                <div class="pcto-item">
+                  <div class="pcto-item-icon">🏭</div>
+                  <div class="pcto-item-info"><span class="pcto-item-name">IFS</span><span class="pcto-item-hours">12h</span></div>
+                  <div class="pcto-item-bar"><div class="pcto-item-fill" style="--w:15%"></div></div>
+                </div>
+                <div class="pcto-item">
+                  <div class="pcto-item-icon">💬</div>
+                  <div class="pcto-item-info"><span class="pcto-item-name">Impresa Talk</span><span class="pcto-item-hours">2h</span></div>
+                  <div class="pcto-item-bar"><div class="pcto-item-fill" style="--w:2%"></div></div>
+                </div>
+              </div>
+              <div class="pcto-split-info">
+                <span>🏫 Ore a scuola: 67h</span><span>📋 Anno: 82h</span>
+              </div>
+            </div>
+
+            <!-- 2025/26 — 30 ore -->
+            <div class="pcto-card reveal reveal-delay-2">
+              <div class="pcto-card-header">
+                <div class="pcto-year-badge">2025<span>/</span>26</div>
+                <div class="pcto-hours"><span class="hours-num">30</span><span class="hours-label">ore</span></div>
+              </div>
+              <div class="pcto-badge-new">IN CORSO</div>
+              <div class="pcto-items">
+                <div class="pcto-item">
+                  <div class="pcto-item-icon">🏢</div>
+                  <div class="pcto-item-info"><span class="pcto-item-name">IFS</span><span class="pcto-item-hours">12h</span></div>
+                  <div class="pcto-item-bar"><div class="pcto-item-fill" style="--w:40%"></div></div>
+                </div>
+                <div class="pcto-item">
+                  <div class="pcto-item-icon">🗺️</div>
+                  <div class="pcto-item-info"><span class="pcto-item-name">OrientaSicilia (12/11/2025)</span><span class="pcto-item-hours">8h</span></div>
+                  <div class="pcto-item-bar"><div class="pcto-item-fill" style="--w:27%"></div></div>
+                </div>
+                <div class="pcto-item">
+                  <div class="pcto-item-icon">⛪</div>
+                  <div class="pcto-item-info"><span class="pcto-item-name">Policoro (16/03 + 02/02/2026)</span><span class="pcto-item-hours">6h</span></div>
+                  <div class="pcto-item-bar"><div class="pcto-item-fill" style="--w:20%"></div></div>
+                </div>
+                <div class="pcto-item">
+                  <div class="pcto-item-icon">💙</div>
+                  <div class="pcto-item-info"><span class="pcto-item-name">Autism Day (30/03/2026)</span><span class="pcto-item-hours">4h</span></div>
+                  <div class="pcto-item-bar"><div class="pcto-item-fill" style="--w:13%"></div></div>
+                </div>
+              </div>
+              <div class="pcto-split-info">
+                <span>📅 Erasmus CONFAO: 11/02/2025</span>
+              </div>
+            </div>
+
+          </div><!-- /pcto-grid -->
+
+          <!-- Barra totale -->
+          <div class="pcto-total reveal">
+            <div class="pcto-total-inner">
+              <div class="pcto-total-label">Totale ore PCTO accumulate</div>
+              <div class="pcto-total-bar-wrap">
+                <div class="pcto-total-bar"><div class="pcto-total-fill"></div></div>
+                <span class="pcto-total-num">206h</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="section-cta reveal">
+            <button class="btn-primary" onclick="navigateTo('charts')">📊 Vedi Grafici Dettagliati</button>
+            <button class="btn-ghost" onclick="navigateTo('quiz')">🎮 Metti alla prova</button>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- ═══════════════ PAGE: SKILLS ═══════════════ -->
+    <div id="page-skills" class="page">
+      <div class="page-hero">
+        <div class="hero-orbs"><div class="orb orb-1"></div><div class="orb orb-2"></div></div>
+        <div class="page-hero-content">
+          <span class="section-tag">// COMPETENZE INFORMATICHE</span>
+          <h1 class="page-hero-title">Stack <span class="accent">Tecnologico</span></h1>
+          <p>Le quattro macro-aree del programma ITIS affrontate nel triennio</p>
+        </div>
+      </div>
+
+      <section class="section">
+        <div class="container">
+
+          <div class="skills-grid">
+            <div class="skill-card reveal">
+              <div class="skill-icon">⚙️</div>
+              <div class="skill-info">
+                <div class="skill-top"><span class="skill-name">HTML5</span><span class="skill-pct">85%</span></div>
+                <div class="skill-bar"><div class="skill-fill" data-width="85"></div></div>
+              </div>
+            </div>
+            <div class="skill-card reveal reveal-delay-1">
+              <div class="skill-icon">🎨</div>
+              <div class="skill-info">
+                <div class="skill-top"><span class="skill-name">CSS3</span><span class="skill-pct">80%</span></div>
+                <div class="skill-bar"><div class="skill-fill" data-width="80"></div></div>
+              </div>
+            </div>
+            <div class="skill-card reveal reveal-delay-2">
+              <div class="skill-icon">🐘</div>
+              <div class="skill-info">
+                <div class="skill-top"><span class="skill-name">PHP</span><span class="skill-pct">70%</span></div>
+                <div class="skill-bar"><div class="skill-fill" data-width="70"></div></div>
+              </div>
+            </div>
+            <div class="skill-card reveal">
+              <div class="skill-icon">🗄️</div>
+              <div class="skill-info">
+                <div class="skill-top"><span class="skill-name">SQL / MySQL</span><span class="skill-pct">75%</span></div>
+                <div class="skill-bar"><div class="skill-fill" data-width="75"></div></div>
+              </div>
+            </div>
+            <div class="skill-card reveal reveal-delay-1">
+              <div class="skill-icon">🌐</div>
+              <div class="skill-info">
+                <div class="skill-top"><span class="skill-name">Reti TCP/IP</span><span class="skill-pct">72%</span></div>
+                <div class="skill-bar"><div class="skill-fill" data-width="72"></div></div>
+              </div>
+            </div>
+            <div class="skill-card reveal reveal-delay-2">
+              <div class="skill-icon">🖥️</div>
+              <div class="skill-info">
+                <div class="skill-top"><span class="skill-name">Sistemi Operativi</span><span class="skill-pct">78%</span></div>
+                <div class="skill-bar"><div class="skill-fill" data-width="78"></div></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 4 aree competenza -->
+          <div class="section-header" style="margin-top:4rem">
+            <h2 class="section-title reveal">Aree di <span class="accent">Conoscenza</span></h2>
+          </div>
+          <div class="timeline-grid">
+            <div class="timeline-card reveal" data-area="sistemi">
+              <div class="timeline-card-num">01</div>
+              <div class="timeline-icon">🖥️</div>
+              <h3 class="timeline-card-title">Sistemi Operativi</h3>
+              <ul class="timeline-list">
+                <li><span class="list-dot"></span>Gestione processi: stati Ready / Run / Wait</li>
+                <li><span class="list-dot"></span>Scheduling Round Robin</li>
+                <li><span class="list-dot"></span>Paginazione della memoria</li>
+                <li><span class="list-dot"></span>Virtual Memory & Swapping</li>
+                <li><span class="list-dot"></span>File System: Kernel / Shell</li>
+              </ul>
+              <button class="timeline-quiz-btn" onclick="navigateTo('quiz');startQuiz('sistemi')">Test →</button>
+            </div>
+            <div class="timeline-card reveal reveal-delay-1" data-area="reti">
+              <div class="timeline-card-num">02</div>
+              <div class="timeline-icon">🌐</div>
+              <h3 class="timeline-card-title">Reti & Protocolli</h3>
+              <ul class="timeline-list">
+                <li><span class="list-dot"></span>Modello Client / Server</li>
+                <li><span class="list-dot"></span>Architettura Peer-to-Peer (P2P)</li>
+                <li><span class="list-dot"></span>Stack TCP/IP</li>
+                <li><span class="list-dot"></span>DNS: risoluzione domini</li>
+                <li><span class="list-dot"></span>HTTPS & TLS</li>
+              </ul>
+              <button class="timeline-quiz-btn" onclick="navigateTo('quiz');startQuiz('reti')">Test →</button>
+            </div>
+            <div class="timeline-card reveal reveal-delay-2" data-area="web">
+              <div class="timeline-card-num">03</div>
+              <div class="timeline-icon">💻</div>
+              <h3 class="timeline-card-title">Web Development</h3>
+              <ul class="timeline-list">
+                <li><span class="list-dot"></span>HTML5 semantico</li>
+                <li><span class="list-dot"></span>CSS3: layout, animazioni</li>
+                <li><span class="list-dot"></span>PHP: sintassi, funzioni</li>
+                <li><span class="list-dot"></span>$_GET, $_POST, Sessioni</li>
+                <li><span class="list-dot"></span>Gestione Cookie</li>
+              </ul>
+              <button class="timeline-quiz-btn" onclick="navigateTo('quiz');startQuiz('web')">Test →</button>
+            </div>
+            <div class="timeline-card reveal reveal-delay-3" data-area="db">
+              <div class="timeline-card-num">04</div>
+              <div class="timeline-icon">🗄️</div>
+              <h3 class="timeline-card-title">Database & SQL</h3>
+              <ul class="timeline-list">
+                <li><span class="list-dot"></span>SELECT, INSERT, UPDATE, DELETE</li>
+                <li><span class="list-dot"></span>JOIN: INNER, LEFT, RIGHT</li>
+                <li><span class="list-dot"></span>Relazioni molti-a-molti</li>
+                <li><span class="list-dot"></span>Chiavi primarie e foreign key</li>
+                <li><span class="list-dot"></span>Normalizzazione</li>
+              </ul>
+              <button class="timeline-quiz-btn" onclick="navigateTo('quiz');startQuiz('db')">Test →</button>
+            </div>
+          </div>
+
+          <div class="tags-section reveal">
+            <span class="tag">HTML5</span><span class="tag">CSS3</span><span class="tag">PHP</span>
+            <span class="tag tag-violet">MySQL</span><span class="tag tag-violet">SQL JOIN</span>
+            <span class="tag">TCP/IP</span><span class="tag">DNS</span><span class="tag">HTTPS</span>
+            <span class="tag tag-violet">Paginazione</span><span class="tag tag-violet">Virtual Memory</span>
+            <span class="tag">Round Robin</span><span class="tag">Kernel/Shell</span>
+            <span class="tag tag-violet">Client/Server</span><span class="tag">P2P</span>
+            <span class="tag">$_GET / $_POST</span><span class="tag tag-violet">Sessioni PHP</span>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- ═══════════════ PAGE: QUIZ ═══════════════ -->
+    <div id="page-quiz" class="page">
+      <div class="page-hero">
+        <div class="hero-orbs"><div class="orb orb-1"></div><div class="orb orb-2"></div></div>
+        <div class="page-hero-content">
+          <span class="section-tag">// QUIZ INTERATTIVO</span>
+          <h1 class="page-hero-title">Metti alla <span class="accent">Prova</span></h1>
+          <p>Test di conoscenza su Sistemi, Reti, Web e Database</p>
+        </div>
+      </div>
+      <section class="section">
+        <div class="container">
+          <div id="quiz-container">
+            <!-- Category selector -->
+            <div id="quiz-selector">
+              <h2 class="section-title" style="text-align:center;margin-bottom:2rem">Scegli <span class="accent">Categoria</span></h2>
+              <div class="quiz-cats">
+                <div class="quiz-cat-card" onclick="startQuiz('tutti')">
+                  <div class="qcc-icon">🎯</div>
+                  <h3>Tutti gli argomenti</h3>
+                  <p>Mix completo di tutte le categorie</p>
+                  <span class="qcc-count">20 domande</span>
+                </div>
+                <div class="quiz-cat-card" onclick="startQuiz('sistemi')">
+                  <div class="qcc-icon">🖥️</div>
+                  <h3>Sistemi Operativi</h3>
+                  <p>Processi, memoria, scheduling</p>
+                  <span class="qcc-count">5 domande</span>
+                </div>
+                <div class="quiz-cat-card" onclick="startQuiz('reti')">
+                  <div class="qcc-icon">🌐</div>
+                  <h3>Reti & Protocolli</h3>
+                  <p>TCP/IP, DNS, HTTP, P2P</p>
+                  <span class="qcc-count">5 domande</span>
+                </div>
+                <div class="quiz-cat-card" onclick="startQuiz('web')">
+                  <div class="qcc-icon">💻</div>
+                  <h3>Web Development</h3>
+                  <p>HTML, CSS, PHP, sessioni</p>
+                  <span class="qcc-count">5 domande</span>
+                </div>
+                <div class="quiz-cat-card" onclick="startQuiz('db')">
+                  <div class="qcc-icon">🗄️</div>
+                  <h3>Database & SQL</h3>
+                  <p>Query, JOIN, relazioni</p>
+                  <span class="qcc-count">5 domande</span>
+                </div>
+              </div>
+
+              <!-- Scoreboard -->
+              <div class="scoreboard" id="scoreboard" style="display:none">
+                <h3>🏆 I tuoi risultati</h3>
+                <div id="score-history"></div>
+              </div>
+            </div>
+
+            <!-- Quiz game -->
+            <div id="quiz-game" style="display:none">
+              <div class="quiz-header">
+                <div class="quiz-meta">
+                  <span id="quiz-cat-label" class="quiz-badge"></span>
+                  <span id="quiz-progress">Domanda 1/5</span>
+                </div>
+                <div class="quiz-score-display">⭐ <span id="live-score">0</span></div>
+              </div>
+              <div class="quiz-progress-bar"><div id="quiz-prog-fill" class="quiz-prog-fill"></div></div>
+
+              <div class="quiz-card" id="quizCard">
+                <div class="quiz-q-num" id="qNum">01</div>
+                <h2 class="quiz-question" id="quizQuestion"></h2>
+                <div class="quiz-answers" id="quizAnswers"></div>
+                <div class="quiz-feedback" id="quizFeedback"></div>
+                <button class="btn-primary" id="nextBtn" style="display:none;margin-top:1.5rem" onclick="nextQuestion()">Prossima →</button>
+              </div>
+            </div>
+
+            <!-- Results screen -->
+            <div id="quiz-results" style="display:none">
+              <div class="results-card">
+                <div class="results-emoji" id="resultsEmoji">🎉</div>
+                <h2 id="resultsTitle">Ottimo lavoro!</h2>
+                <div class="results-score"><span id="finalScore">0</span><span>/</span><span id="totalQ">5</span></div>
+                <p id="resultsMsg">Ottima performance!</p>
+                <div class="results-breakdown" id="resultsBreakdown"></div>
+                <div style="display:flex;gap:1rem;justify-content:center;flex-wrap:wrap;margin-top:2rem">
+                  <button class="btn-primary" onclick="restartQuiz()">🔄 Rigioca</button>
+                  <button class="btn-ghost" onclick="showQuizSelector()">← Categorie</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- ═══════════════ PAGE: CHARTS ═══════════════ -->
+    <div id="page-charts" class="page">
+      <div class="page-hero">
+        <div class="hero-orbs"><div class="orb orb-1"></div><div class="orb orb-2"></div></div>
+        <div class="page-hero-content">
+          <span class="section-tag">// GRAFICI INTERATTIVI</span>
+          <h1 class="page-hero-title">Visualizza i <span class="accent">Dati</span></h1>
+          <p>Analisi visiva delle ore PCTO e delle competenze acquisite</p>
+        </div>
+      </div>
+      <section class="section">
+        <div class="container">
+
+          <div class="charts-grid">
+
+            <!-- Donut Chart PCTO -->
+            <div class="chart-card reveal">
+              <h3 class="chart-title">📊 Distribuzione Ore per Anno</h3>
+              <div class="donut-wrap">
+                <svg class="donut-svg" viewBox="0 0 200 200">
+                  <circle class="donut-bg" cx="100" cy="100" r="75" fill="none" stroke="rgba(255,255,255,0.05)" stroke-width="30"/>
+                  <!-- 2023/24: 94/206 = 45.6% -->
+                  <circle class="donut-seg" cx="100" cy="100" r="75" fill="none" stroke="#38bdf8" stroke-width="30"
+                    stroke-dasharray="214.9 471.2" stroke-dashoffset="0" data-label="2023/24" data-val="94"/>
+                  <!-- 2024/25: 82/206 = 39.8% -->
+                  <circle class="donut-seg" cx="100" cy="100" r="75" fill="none" stroke="#8b5cf6" stroke-width="30"
+                    stroke-dasharray="187.4 471.2" stroke-dashoffset="-214.9" data-label="2024/25" data-val="82"/>
+                  <!-- 2025/26: 30/206 = 14.6% -->
+                  <circle class="donut-seg" cx="100" cy="100" r="75" fill="none" stroke="#34d399" stroke-width="30"
+                    stroke-dasharray="68.8 471.2" stroke-dashoffset="-402.3" data-label="2025/26" data-val="30"/>
+                  <text x="100" y="95" text-anchor="middle" fill="#f8fafc" font-size="22" font-weight="700" font-family="Space Mono">206</text>
+                  <text x="100" y="115" text-anchor="middle" fill="#64748b" font-size="9" font-family="Space Mono">ORE TOTALI</text>
+                </svg>
+              </div>
+              <div class="donut-legend">
+                <div class="dl-item"><span class="dl-dot" style="background:#38bdf8"></span>2023/24 — 94h (45.6%)</div>
+                <div class="dl-item"><span class="dl-dot" style="background:#8b5cf6"></span>2024/25 — 82h (39.8%)</div>
+                <div class="dl-item"><span class="dl-dot" style="background:#34d399"></span>2025/26 — 30h (14.6%)</div>
+              </div>
+            </div>
+
+            <!-- Bar Chart attività -->
+            <div class="chart-card reveal reveal-delay-1">
+              <h3 class="chart-title">📈 Ore per Attività</h3>
+              <div class="bar-chart" id="barChart">
+                <!-- Rendered by JS -->
+              </div>
+            </div>
+
+            <!-- Radar / Spider Chart competenze -->
+            <div class="chart-card reveal">
+              <h3 class="chart-title">🕸️ Radar Competenze</h3>
+              <div class="radar-wrap">
+                <svg class="radar-svg" viewBox="0 0 300 280">
+                  <!-- Grid circles -->
+                  <polygon points="150,50 240,105 240,195 150,250 60,195 60,105" fill="none" stroke="rgba(255,255,255,0.06)" stroke-width="1"/>
+                  <polygon points="150,80 216,120 216,180 150,220 84,180 84,120" fill="none" stroke="rgba(255,255,255,0.06)" stroke-width="1"/>
+                  <polygon points="150,110 192,135 192,165 150,190 108,165 108,135" fill="none" stroke="rgba(255,255,255,0.06)" stroke-width="1"/>
+                  <!-- Axes -->
+                  <line x1="150" y1="50" x2="150" y2="140" stroke="rgba(255,255,255,0.08)" stroke-width="1"/>
+                  <line x1="240" y1="105" x2="150" y2="140" stroke="rgba(255,255,255,0.08)" stroke-width="1"/>
+                  <line x1="240" y1="195" x2="150" y2="140" stroke="rgba(255,255,255,0.08)" stroke-width="1"/>
+                  <line x1="150" y1="250" x2="150" y2="140" stroke="rgba(255,255,255,0.08)" stroke-width="1"/>
+                  <line x1="60" y1="195" x2="150" y2="140" stroke="rgba(255,255,255,0.08)" stroke-width="1"/>
+                  <line x1="60" y1="105" x2="150" y2="140" stroke="rgba(255,255,255,0.08)" stroke-width="1"/>
+                  <!-- Data: HTML85, CSS80, PHP70, SQL75, Reti72, Sistemi78 -->
+                  <!-- Scaled: max 100 → distance 90 -->
+                  <!-- HTML5 top: 150, 50+(90-90*0.85)=50+13.5=63.5 → 150,63 -->
+                  <polygon
+                    points="150,63 228,109 228,182 150,223 89,180 89,115"
+                    fill="rgba(56,189,248,0.15)"
+                    stroke="#38bdf8"
+                    stroke-width="2"
+                    class="radar-shape"/>
+                  <!-- Labels -->
+                  <text x="150" y="42" text-anchor="middle" fill="#64748b" font-size="9" font-family="Space Mono">HTML5 85%</text>
+                  <text x="252" y="108" text-anchor="start" fill="#64748b" font-size="9" font-family="Space Mono">CSS3 80%</text>
+                  <text x="252" y="200" text-anchor="start" fill="#64748b" font-size="9" font-family="Space Mono">PHP 70%</text>
+                  <text x="150" y="266" text-anchor="middle" fill="#64748b" font-size="9" font-family="Space Mono">SQL 75%</text>
+                  <text x="48" y="200" text-anchor="end" fill="#64748b" font-size="9" font-family="Space Mono">Reti 72%</text>
+                  <text x="48" y="108" text-anchor="end" fill="#64748b" font-size="9" font-family="Space Mono">SO 78%</text>
+                </svg>
+              </div>
+            </div>
+
+            <!-- Timeline progressione -->
+            <div class="chart-card reveal reveal-delay-1">
+              <h3 class="chart-title">📅 Progressione Cumulativa PCTO</h3>
+              <div class="line-chart-wrap">
+                <svg class="line-svg" viewBox="0 0 400 200" preserveAspectRatio="xMidYMid meet">
+                  <!-- Grid -->
+                  <line x1="40" y1="20" x2="40" y2="170" stroke="rgba(255,255,255,0.08)" stroke-width="1"/>
+                  <line x1="40" y1="170" x2="380" y2="170" stroke="rgba(255,255,255,0.08)" stroke-width="1"/>
+                  <line x1="40" y1="120" x2="380" y2="120" stroke="rgba(255,255,255,0.05)" stroke-width="1" stroke-dasharray="4,4"/>
+                  <line x1="40" y1="70" x2="380" y2="70" stroke="rgba(255,255,255,0.05)" stroke-width="1" stroke-dasharray="4,4"/>
+                  <line x1="40" y1="20" x2="380" y2="20" stroke="rgba(255,255,255,0.05)" stroke-width="1" stroke-dasharray="4,4"/>
+                  <!-- Y labels -->
+                  <text x="32" y="174" text-anchor="end" fill="#64748b" font-size="8" font-family="Space Mono">0</text>
+                  <text x="32" y="124" text-anchor="end" fill="#64748b" font-size="8" font-family="Space Mono">50</text>
+                  <text x="32" y="74" text-anchor="end" fill="#64748b" font-size="8" font-family="Space Mono">100</text>
+                  <text x="32" y="24" text-anchor="end" fill="#64748b" font-size="8" font-family="Space Mono">150</text>
+                  <!-- X labels -->
+                  <text x="80" y="185" text-anchor="middle" fill="#64748b" font-size="8" font-family="Space Mono">2023</text>
+                  <text x="200" y="185" text-anchor="middle" fill="#64748b" font-size="8" font-family="Space Mono">2024</text>
+                  <text x="320" y="185" text-anchor="middle" fill="#64748b" font-size="8" font-family="Space Mono">2025</text>
+                  <!-- Gradient area -->
+                  <defs>
+                    <linearGradient id="lineGrad" x1="0" y1="0" x2="0" y2="1">
+                      <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.3"/>
+                      <stop offset="100%" stop-color="#38bdf8" stop-opacity="0"/>
+                    </linearGradient>
+                  </defs>
+                  <!-- 0h→94h→176h→206h mapped to y: 0=170, 206=20 → scale=(170-20)/206=0.728 -->
+                  <!-- x: 80, 200, 320, 360 -->
+                  <polygon points="80,170 200,102 320,42 360,23 360,170 80,170" fill="url(#lineGrad)"/>
+                  <polyline points="80,170 200,102 320,42 360,23" fill="none" stroke="#38bdf8" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" class="line-draw"/>
+                  <!-- Dots -->
+                  <circle cx="80" cy="170" r="5" fill="#38bdf8"/>
+                  <circle cx="200" cy="102" r="5" fill="#38bdf8"/>
+                  <circle cx="320" cy="42" r="5" fill="#8b5cf6"/>
+                  <circle cx="360" cy="23" r="5" fill="#34d399"/>
+                  <!-- Tooltips -->
+                  <text x="80" y="162" text-anchor="middle" fill="#38bdf8" font-size="8" font-family="Space Mono">0h</text>
+                  <text x="200" y="94" text-anchor="middle" fill="#38bdf8" font-size="8" font-family="Space Mono">94h</text>
+                  <text x="320" y="34" text-anchor="middle" fill="#8b5cf6" font-size="8" font-family="Space Mono">176h</text>
+                  <text x="360" y="15" text-anchor="middle" fill="#34d399" font-size="8" font-family="Space Mono">206h</text>
+                </svg>
+              </div>
+            </div>
+
+          </div><!-- /charts-grid -->
+        </div>
+      </section>
+    </div>
+
+  </div><!-- /#app -->
+
+  <script>
+/* ═══════════════════════════════════════════
+   GIUSEPPE GULOTTA — PORTFOLIO · script.js
+═══════════════════════════════════════════ */
+
+/* ────────────────────────────────────────
+   1. ROUTER (SPA)
+──────────────────────────────────────── */
+let currentPage = 'home';
+const pages = ['home','pcto','skills','quiz','charts'];
+
+function navigateTo(id) {
+  if (!pages.includes(id)) return;
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.getElementById('page-' + id).classList.add('active');
+  currentPage = id;
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+
+  // Update nav active state
+  document.querySelectorAll('.nav-link').forEach(l => l.classList.remove('active'));
+  document.querySelectorAll('.nav-link').forEach(l => {
+    if (l.textContent.toLowerCase().includes(id) ||
+        (id === 'home' && l.textContent === 'Home') ||
+        (id === 'pcto' && l.textContent === 'PCTO') ||
+        (id === 'skills' && l.textContent === 'Competenze') ||
+        (id === 'quiz' && l.textContent.includes('Quiz')) ||
+        (id === 'charts' && l.textContent.includes('Grafici'))) {
+      l.classList.add('active');
+    }
+  });
+
+  // Trigger page-specific inits
+  setTimeout(() => {
+    triggerReveal();
+    if (id === 'home') initHomeAnimations();
+    if (id === 'pcto')  initPctoAnimations();
+    if (id === 'skills') initSkillBars();
+    if (id === 'charts') initCharts();
+  }, 80);
+}
+
+/* ────────────────────────────────────────
+   2. CUSTOM CURSOR
+──────────────────────────────────────── */
+const cursorDot  = document.getElementById('cursorDot');
+const cursorRing = document.getElementById('cursorRing');
+let mouseX = 0, mouseY = 0, ringX = 0, ringY = 0;
+
+if (window.matchMedia('(pointer: fine)').matches) {
+  document.addEventListener('mousemove', e => {
+    mouseX = e.clientX; mouseY = e.clientY;
+    cursorDot.style.left = mouseX + 'px';
+    cursorDot.style.top  = mouseY + 'px';
+  });
+  (function animRing() {
+    ringX += (mouseX - ringX) * 0.12;
+    ringY += (mouseY - ringY) * 0.12;
+    cursorRing.style.left = ringX + 'px';
+    cursorRing.style.top  = ringY + 'px';
+    requestAnimationFrame(animRing);
+  })();
+  document.addEventListener('mouseover', e => {
+    if (e.target.closest('a,button,.pcto-card,.skill-card,.timeline-card,.quiz-cat-card,.preview-card')) {
+      cursorRing.style.transform = 'translate(-50%,-50%) scale(1.8)';
+      cursorRing.style.borderColor = 'rgba(56,189,248,.9)';
+    } else {
+      cursorRing.style.transform = 'translate(-50%,-50%) scale(1)';
+      cursorRing.style.borderColor = 'rgba(56,189,248,.5)';
+    }
+  });
+}
+
+/* ────────────────────────────────────────
+   3. NAVBAR
+──────────────────────────────────────── */
+const navbar    = document.getElementById('navbar');
+const navToggle = document.getElementById('navToggle');
+const navLinks  = document.getElementById('navLinks');
+
+window.addEventListener('scroll', () => navbar.classList.toggle('scrolled', window.scrollY > 40), { passive: true });
+navToggle.addEventListener('click', () => navLinks.classList.toggle('open'));
+document.addEventListener('click', e => {
+  if (!navbar.contains(e.target)) navLinks.classList.remove('open');
+});
+
+/* ────────────────────────────────────────
+   4. TYPEWRITER
+──────────────────────────────────────── */
+const phrases = ['Sviluppatore Web','Esperto Sistemi OS','Appassionato di Reti','SQL & Database Dev','Studente ITIS 5A SIA'];
+let phraseIdx = 0, charIdx = 0, isDeleting = false;
+const typeEl = document.getElementById('typewriter');
+
+function typeStep() {
+  const phrase = phrases[phraseIdx];
+  if (!isDeleting) {
+    typeEl.textContent = phrase.slice(0, ++charIdx);
+    if (charIdx === phrase.length) { isDeleting = true; setTimeout(typeStep, 1800); return; }
+  } else {
+    typeEl.textContent = phrase.slice(0, --charIdx);
+    if (charIdx === 0) { isDeleting = false; phraseIdx = (phraseIdx + 1) % phrases.length; }
+  }
+  setTimeout(typeStep, isDeleting ? 55 : 90);
+}
+typeStep();
+
+/* ────────────────────────────────────────
+   5. INTERSECTION OBSERVER (reveal)
+──────────────────────────────────────── */
+const revealObserver = new IntersectionObserver(entries => {
+  entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); revealObserver.unobserve(e.target); }});
+}, { threshold: 0.1 });
+
+function triggerReveal() {
+  document.querySelectorAll('.page.active .reveal:not(.visible)').forEach(el => revealObserver.observe(el));
+}
+
+/* ────────────────────────────────────────
+   6. COUNTER ANIMATION
+──────────────────────────────────────── */
+function animCounter(el, target, dur = 1600) {
+  const start = performance.now();
+  (function upd(now) {
+    const p = Math.min((now - start) / dur, 1);
+    el.textContent = Math.round(target * (1 - Math.pow(1 - p, 3)));
+    if (p < 1) requestAnimationFrame(upd);
+  })(start);
+}
+
+function initHomeAnimations() {
+  document.querySelectorAll('#page-home .reveal').forEach(el => {
+    el.classList.add('visible');
+  });
+  const statsWrap = document.querySelector('#page-home .hero-stats');
+  if (statsWrap) {
+    statsWrap.querySelectorAll('.stat-num').forEach(n => {
+      animCounter(n, parseInt(n.dataset.target, 10));
+    });
+  }
+  // Parallax on orbs
+  const scrollInd = document.getElementById('scrollIndicator');
+  window.addEventListener('scroll', () => {
+    if (scrollInd) scrollInd.style.opacity = window.scrollY > 80 ? '0' : '1';
+    // Parallax
+    const orbs = document.querySelectorAll('#page-home .orb');
+    orbs.forEach((o,i) => o.style.transform = `translateY(${window.scrollY * (i===0?0.1:0.06)}px)`);
+  }, { passive: true });
+}
+
+/* ────────────────────────────────────────
+   7. SKILL BARS
+──────────────────────────────────────── */
+function initSkillBars() {
+  const obs = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        const fill = e.target.querySelector('.skill-fill');
+        if (fill) fill.style.width = fill.dataset.width + '%';
+        obs.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.3 });
+  document.querySelectorAll('#page-skills .skill-card').forEach(c => obs.observe(c));
+
+  // Tilt effect
+  document.querySelectorAll('.timeline-card').forEach(card => {
+    card.addEventListener('mousemove', e => {
+      const r = card.getBoundingClientRect();
+      const x = (e.clientX - r.left) / r.width - 0.5;
+      const y = (e.clientY - r.top) / r.height - 0.5;
+      card.style.transform = `translateY(-6px) rotateX(${-y*5}deg) rotateY(${x*5}deg)`;
+    });
+    card.addEventListener('mouseleave', () => card.style.transform = '');
+  });
+}
+
+/* ────────────────────────────────────────
+   8. PCTO ANIMATIONS
+──────────────────────────────────────── */
+function initPctoAnimations() {
+  const obs = new IntersectionObserver(entries => {
+    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('animated'); obs.unobserve(e.target); }});
+  }, { threshold: 0.15 });
+  document.querySelectorAll('.pcto-card, .pcto-total').forEach(el => obs.observe(el));
+}
+
+/* ────────────────────────────────────────
+   9. CHARTS
+──────────────────────────────────────── */
+const barData = [
+  { label: 'Blue Sea Land', val: 40, max: 40 },
+  { label: 'UDA (23/24)',   val: 20, max: 40 },
+  { label: 'IFS (23/24)',   val: 12, max: 40 },
+  { label: 'UDA (24/25)',   val: 32, max: 40 },
+  { label: 'Corso IA',      val: 21, max: 40 },
+  { label: 'Orientam. UniPa', val: 15, max: 40 },
+  { label: 'IFS (24/25)',   val: 12, max: 40 },
+  { label: 'IFS (25/26)',   val: 12, max: 40 },
+  { label: 'OrientaSicilia',val: 8, max: 40 },
+  { label: 'Sicurezza',     val: 8, max: 40 },
+  { label: 'Policoro',      val: 6, max: 40 },
+  { label: 'Autism Day',    val: 4, max: 40 },
+];
+
+function initCharts() {
+  // Bar chart
+  const bc = document.getElementById('barChart');
+  if (bc && !bc.dataset.built) {
+    bc.dataset.built = '1';
+    bc.innerHTML = barData.map(d => `
+      <div class="bc-row">
+        <span class="bc-label" title="${d.label}">${d.label}</span>
+        <div class="bc-bar-wrap"><div class="bc-bar" data-w="${(d.val/d.max*100).toFixed(0)}"></div></div>
+        <span class="bc-val">${d.val}h</span>
+      </div>`).join('');
+    // Animate bars after paint
+    requestAnimationFrame(() => requestAnimationFrame(() => {
+      bc.querySelectorAll('.bc-bar').forEach(b => b.style.width = b.dataset.w + '%');
+    }));
+  }
+  triggerReveal();
+}
+
+/* ────────────────────────────────────────
+   10. QUIZ ENGINE
+──────────────────────────────────────── */
+const quizDB = {
+  sistemi: [
+    { q: 'Qual è lo stato di un processo che è in attesa di un evento esterno (es. I/O)?', opts: ['Ready','Running','Wait / Blocked','Terminated'], ans: 2, exp: 'Un processo in Wait (o Blocked) è in attesa di un evento I/O o di una risorsa esterna prima di poter continuare.' },
+    { q: 'Il Round Robin è un algoritmo di scheduling che assegna a ogni processo...', opts: ['Priorità fissa','Un quanto di tempo fisso (time slice)','Memoria illimitata','Accesso diretto al kernel'], ans: 1, exp: 'Nel Round Robin ogni processo riceve un quanto di tempo fisso; allo scadere viene interrotto e messo in fondo alla coda Ready.' },
+    { q: 'Nella paginazione della memoria, cos\'è una "pagina"?', opts: ['Un file sul disco','Un blocco di dimensione fissa della memoria virtuale','Un processo in esecuzione','Una partizione del disco'], ans: 1, exp: 'La paginazione divide la memoria virtuale in blocchi di dimensione fissa chiamati pagine, mappati su frame fisici in RAM.' },
+    { q: 'La Virtual Memory permette di...', opts: ['Aumentare la velocità della CPU','Eseguire programmi più grandi della RAM fisica','Criptare i dati','Gestire le password utente'], ans: 1, exp: 'La Virtual Memory usa il disco come estensione della RAM, permettendo di eseguire programmi la cui dimensione supera la RAM disponibile.' },
+    { q: 'Il Kernel di un Sistema Operativo è...', opts: ['L\'interfaccia grafica dell\'utente','Il nucleo del SO che gestisce hardware e risorse','Il file manager','Un browser web'], ans: 1, exp: 'Il Kernel è il nucleo del SO: gestisce CPU, memoria, dispositivi I/O e funge da intermediario tra hardware e software applicativo.' },
+  ],
+  reti: [
+    { q: 'Nel modello Client/Server, chi inizia la comunicazione?', opts: ['Il Server','Il Client','Entrambi contemporaneamente','Il Router'], ans: 1, exp: 'Nel modello C/S è sempre il Client a iniziare la comunicazione inviando una richiesta; il Server rimane in ascolto e risponde.' },
+    { q: 'In un\'architettura P2P (Peer-to-Peer), ogni nodo può essere...', opts: ['Solo client','Solo server','Sia client che server','Solo router'], ans: 2, exp: 'Nel P2P ogni peer può fungere sia da client (richiedendo risorse) che da server (fornendo risorse) agli altri peer della rete.' },
+    { q: 'Quanti livelli ha il modello TCP/IP?', opts: ['7','4','5','3'], ans: 1, exp: 'Il modello TCP/IP ha 4 livelli: Accesso alla rete, Internet, Trasporto e Applicazione. (Il modello OSI ne ha 7).' },
+    { q: 'Il DNS ha il compito di...', opts: ['Criptare i dati','Tradurre nomi di dominio in indirizzi IP','Assegnare indirizzi IP dinamici','Filtrare i pacchetti'], ans: 1, exp: 'Il DNS (Domain Name System) traduce i nomi di dominio leggibili (es. www.google.com) negli indirizzi IP numerici usati dalla rete.' },
+    { q: 'HTTPS differisce da HTTP perché...', opts: ['È più lento','Usa la porta 80','Cifra i dati con TLS/SSL','Non supporta i cookie'], ans: 2, exp: 'HTTPS aggiunge un layer di crittografia TLS/SSL a HTTP, proteggendo i dati in transito da intercettazioni. Usa la porta 443.' },
+  ],
+  web: [
+    { q: 'Quale tag HTML5 definisce la sezione di navigazione principale?', opts: ['<div class="nav">','<nav>','<menu>','<section id="nav">'], ans: 1, exp: '<nav> è il tag semantico HTML5 specifico per la navigazione principale del sito.' },
+    { q: 'In PHP, quale superglobale contiene i dati inviati tramite un form con metodo POST?', opts: ['$_GET','$_REQUEST','$_POST','$_FORM'], ans: 2, exp: '$_POST è la superglobale PHP che raccoglie i dati trasmessi via metodo HTTP POST (es. da form HTML).' },
+    { q: 'Quale proprietà CSS usiamo per disporre elementi in una riga o colonna flessibile?', opts: ['display: block','display: flex','position: relative','float: left'], ans: 1, exp: 'display: flex abilita il Flexbox, permettendo di disporre facilmente gli elementi figli in riga o colonna con grande controllo.' },
+    { q: 'Le sessioni PHP servono a...', opts: ['Criptare le password','Mantenere dati utente tra più pagine web','Ottimizzare le query SQL','Gestire i file CSS'], ans: 1, exp: 'Le sessioni PHP conservano dati lato server associati a un utente specifico, permettendo di mantenerli tra richieste HTTP diverse.' },
+    { q: 'Il metodo $_GET trasmette i dati...', opts: ['Nel corpo della richiesta HTTP','Nell\'URL come parametri query string','In un cookie cifrato','In un header nascosto'], ans: 1, exp: '$_GET trasmette i dati nell\'URL (es. pagina.php?nome=giuseppe), visibili e con limite di lunghezza. Usare POST per dati sensibili.' },
+  ],
+  db: [
+    { q: 'Quale comando SQL si usa per estrarre dati da una tabella?', opts: ['INSERT','UPDATE','SELECT','FETCH'], ans: 2, exp: 'SELECT è il comando SQL fondamentale per leggere/estrarre dati da una o più tabelle del database.' },
+    { q: 'Un INNER JOIN restituisce...', opts: ['Tutte le righe di entrambe le tabelle','Solo le righe con corrispondenza in entrambe le tabelle','Tutte le righe della tabella sinistra','Solo valori NULL'], ans: 1, exp: 'INNER JOIN restituisce solo le righe che hanno una corrispondenza in entrambe le tabelle. Le righe senza match vengono escluse.' },
+    { q: 'Una relazione molti-a-molti tra due tabelle si gestisce con...', opts: ['Una chiave esterna diretta','Una tabella di giunzione (ponte)','Un trigger','Una view'], ans: 1, exp: 'Le relazioni M:N richiedono una tabella ponte (o di associazione) che contiene le chiavi esterne di entrambe le tabelle collegate.' },
+    { q: 'Quale comando SQL elimina definitivamente righe da una tabella?', opts: ['REMOVE','DROP','DELETE','TRUNCATE'], ans: 2, exp: 'DELETE rimuove righe specifiche da una tabella (con WHERE). TRUNCATE svuota l\'intera tabella. DROP elimina la tabella stessa.' },
+    { q: 'La PRIMARY KEY di una tabella deve essere...', opts: ['Sempre numerica','Unica e non NULL','Uguale alla FOREIGN KEY','Sempre testo'], ans: 1, exp: 'La PRIMARY KEY identifica univocamente ogni riga: deve essere UNIQUE (nessun duplicato) e NOT NULL (non può essere vuota).' },
+  ]
+};
+
+// Build "tutti" = tutti i quiz mescolati
+quizDB.tutti = [...quizDB.sistemi, ...quizDB.reti, ...quizDB.web, ...quizDB.db].sort(() => Math.random() - 0.5);
+
+let currentQuiz = [], currentIdx = 0, score = 0, answered = false;
+let scoreHistory = []; try { scoreHistory = JSON.parse(localStorage.getItem('gg_scores') || '[]'); } catch(e) {}
+
+const catLabels = { tutti:'🎯 Tutti', sistemi:'🖥️ Sistemi', reti:'🌐 Reti', web:'💻 Web', db:'🗄️ Database' };
+
+function startQuiz(cat) {
+  currentQuiz = [...quizDB[cat]].sort(() => Math.random() - 0.5);
+  currentIdx = 0; score = 0; answered = false;
+
+  document.getElementById('quiz-selector').style.display = 'none';
+  document.getElementById('quiz-results').style.display  = 'none';
+  document.getElementById('quiz-game').style.display     = 'block';
+  document.getElementById('quiz-cat-label').textContent  = catLabels[cat] || cat;
+  document.getElementById('quiz-game').dataset.cat = cat;
+
+  renderQuestion();
+}
+
+function renderQuestion() {
+  const q = currentQuiz[currentIdx];
+  const total = currentQuiz.length;
+  answered = false;
+
+  document.getElementById('quiz-progress').textContent = `Domanda ${currentIdx+1}/${total}`;
+  document.getElementById('qNum').textContent = String(currentIdx+1).padStart(2,'0');
+  document.getElementById('quizQuestion').textContent = q.q;
+  document.getElementById('quizFeedback').className = 'quiz-feedback';
+  document.getElementById('quizFeedback').textContent = '';
+  document.getElementById('nextBtn').style.display = 'none';
+  document.getElementById('quiz-prog-fill').style.width = ((currentIdx / total) * 100) + '%';
+
+  const answersEl = document.getElementById('quizAnswers');
+  answersEl.innerHTML = q.opts.map((o, i) =>
+    `<button class="quiz-ans-btn" onclick="selectAnswer(${i})">${String.fromCharCode(65+i)}. ${o}</button>`
+  ).join('');
+}
+
+function selectAnswer(idx) {
+  if (answered) return;
+  answered = true;
+  const q = currentQuiz[currentIdx];
+  const btns = document.querySelectorAll('.quiz-ans-btn');
+  btns.forEach(b => b.disabled = true);
+
+  const fb = document.getElementById('quizFeedback');
+  if (idx === q.ans) {
+    score++;
+    btns[idx].classList.add('correct');
+    fb.textContent = '✅ Corretto! ' + q.exp;
+    fb.className = 'quiz-feedback show correct-fb';
+    document.getElementById('live-score').textContent = score;
+  } else {
+    btns[idx].classList.add('wrong');
+    btns[q.ans].classList.add('correct');
+    fb.textContent = '❌ Sbagliato. ' + q.exp;
+    fb.className = 'quiz-feedback show wrong-fb';
+  }
+
+  const nextBtn = document.getElementById('nextBtn');
+  nextBtn.style.display = 'inline-flex';
+  nextBtn.textContent = currentIdx + 1 < currentQuiz.length ? 'Prossima →' : 'Vedi risultati →';
+}
+
+function nextQuestion() {
+  currentIdx++;
+  if (currentIdx < currentQuiz.length) {
+    renderQuestion();
+  } else {
+    showResults();
+  }
+}
+
+function showResults() {
+  document.getElementById('quiz-game').style.display = 'none';
+  document.getElementById('quiz-results').style.display = 'block';
+
+  const total = currentQuiz.length;
+  const pct = Math.round(score / total * 100);
+  const cat = document.getElementById('quiz-game').dataset.cat || 'tutti';
+
+  const emojis = pct >= 80 ? '🏆' : pct >= 60 ? '😊' : pct >= 40 ? '📚' : '💪';
+  const msgs   = pct >= 80 ? 'Eccellente! Sei pronto per l\'esame!' : pct >= 60 ? 'Buona performance! Continua così.' : pct >= 40 ? 'Puoi migliorare — rileggi i tuoi appunti!' : 'Studia ancora un po\'... Ce la farai!';
+
+  document.getElementById('resultsEmoji').textContent = emojis;
+  document.getElementById('resultsTitle').textContent = pct >= 80 ? 'Ottimo lavoro!' : pct >= 60 ? 'Ben fatto!' : 'Continua a studiare!';
+  document.getElementById('finalScore').textContent   = score;
+  document.getElementById('totalQ').textContent       = total;
+  document.getElementById('resultsMsg').textContent   = msgs;
+
+  // Breakdown
+  const bd = document.getElementById('resultsBreakdown');
+  bd.innerHTML = currentQuiz.map((q, i) => {
+    const wasCorrect = i < currentIdx; // simplified
+    return '';
+  }).join('');
+  bd.innerHTML = `<span class="rb-item rb-correct">✅ ${score} corrette</span><span class="rb-item rb-wrong">❌ ${total - score} errate</span><span class="rb-item">${pct}% accuratezza</span>`;
+
+  // Save score
+  scoreHistory.unshift({ cat: catLabels[cat], score, total, pct, date: new Date().toLocaleDateString('it-IT') });
+  if (scoreHistory.length > 8) scoreHistory.pop();
+  try { localStorage.setItem('gg_scores', JSON.stringify(scoreHistory)); } catch(e) {}
+}
+
+function restartQuiz() {
+  const cat = document.getElementById('quiz-game').dataset.cat || 'tutti';
+  startQuiz(cat);
+}
+
+function showQuizSelector() {
+  document.getElementById('quiz-game').style.display    = 'none';
+  document.getElementById('quiz-results').style.display = 'none';
+  document.getElementById('quiz-selector').style.display = 'block';
+
+  // Show scoreboard
+  if (scoreHistory.length > 0) {
+    const sb = document.getElementById('scoreboard');
+    const sh = document.getElementById('score-history');
+    sb.style.display = 'block';
+    sh.innerHTML = scoreHistory.map(e =>
+      `<div class="score-entry"><span class="score-cat">${e.date} · ${e.cat}</span><span class="score-val">${e.score}/${e.total} (${e.pct}%)</span></div>`
+    ).join('');
+  }
+}
+
+/* ────────────────────────────────────────
+   11. MOUSE PARALLAX on hero orbs
+──────────────────────────────────────── */
+document.addEventListener('mousemove', e => {
+  const cx = window.innerWidth / 2, cy = window.innerHeight / 2;
+  const dx = (e.clientX - cx) / cx, dy = (e.clientY - cy) / cy;
+  const page = document.querySelector('.page.active');
+  if (!page) return;
+  const orbs = page.querySelectorAll('.orb');
+  orbs[0] && (orbs[0].style.transform = `translate(${dx*18}px,${dy*18}px)`);
+  orbs[1] && (orbs[1].style.transform = `translate(${-dx*12}px,${-dy*12}px)`);
+}, { passive: true });
+
+/* ────────────────────────────────────────
+   INIT
+──────────────────────────────────────── */
+window.addEventListener('DOMContentLoaded', () => {
+  navigateTo('home');
+});
+
+</script>
+</body>
+</html>
